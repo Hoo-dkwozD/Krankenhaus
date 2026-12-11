@@ -1,6 +1,6 @@
 # Engagement Inputs
 
-> Minimal human-readable input. Complete the target, credential references, roles, and any engagement-specific notes. The LLM builds the operational state from these files, the current application, Burp MCP, and the resource bank before testing.
+> Minimal human-readable input. Complete the target, credential references, roles, and any engagement-specific notes. The OMP harness mediates MCP connections; the LLM builds the operational state from these files, OMP-reported MCP capabilities, the current application, and the resource bank before testing.
 
 ## Target and tooling
 
@@ -9,10 +9,10 @@
 | Primary application URL | `https://EDIT_ME/` |
 | Additional approved hosts or paths (optional) | `None` |
 | Exclusions (optional) | `None` |
-| Burp MCP endpoint | `http://127.0.0.1:9876` |
-| Browser fallback notes (optional) | `Use Burp MCP by default; use the browser only when needed` |
+| OMP harness and MCP mediation | `Required; OMP provides and mediates MCP connections` |
+| MCP connection status/notes | `At startup, instruct OMP to check Burp MCP and Firefox MCP and report exposed capabilities` |
 
-Burp MCP is the primary interface for reconnaissance, request capture, replay, modification, sitemap review, and evidence collection. Use direct browser interaction only when Burp MCP cannot expose or exercise the required UI behavior, such as rendering-dependent flows, browser-only state, visual confirmation, or an MCP/tooling blocker. Record the reason for direct browser use in the operational state.
+OMP is responsible for MCP connection setup and mediation. Use Burp MCP and Firefox MCP through OMP; do not configure or open parallel direct MCP connections. Record the startup check and any unavailable capability in `plans/Operational-State.md`.
 
 ## Credentials and roles
 

@@ -1,10 +1,10 @@
 # Source-of-Truth Workflow
 
-Humans provide the small set of engagement inputs. The LLM reads those inputs, the current target surface, Burp MCP data, the finding catalogue, and the resource bank, then maintains the operational working state directly.
+Humans provide the small set of engagement inputs. The LLM instructs OMP to check MCP connections, reads the current target surface and OMP-exposed MCP data, the finding catalogue, and the resource bank, then maintains the operational working state directly.
 
 ## Human-readable engagement inputs
 
-- `engagement/Engagement-Info.md` — target URL, Burp MCP endpoint, optional scope, browser fallback notes, test-data/cleanup notes, and free-form context.
+- `engagement/Engagement-Info.md` — target URL, OMP-mediated MCP startup and capability notes, optional scope, browser/MCP gap notes, test-data/cleanup notes, and free-form context.
 - `engagement/Roles-and-Credentials.md` — supplied roles, usernames, credential references, and optional role context.
 - `engagement/Task-Info.md` — extensive testing workflow, exhaustive coverage rules, resource reading, UI/API comparison, and minimal operating constraints.
 - `engagement/Checklist.md` — practical coverage gate.
@@ -17,6 +17,7 @@ Humans provide the small set of engagement inputs. The LLM reads those inputs, t
 - `resource-bank/README.md` — resource-bank purpose and engagement use.
 - `resource-bank/Resource-Locator.md` — local/online resources, provenance, dates, licenses, applicability, and review status.
 - `resource-bank/<family>/` — vulnerability-family research structures.
+- OMP harness — establishes and mediates MCP connections; at startup, check and record Burp MCP and Firefox MCP availability and exposed capabilities.
 
 ## LLM-maintained working state
 

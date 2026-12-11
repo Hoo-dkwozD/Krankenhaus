@@ -1,16 +1,18 @@
 # Operational State
 
-> LLM-maintained working document. Build this from the human-readable engagement files, current target surface, Burp MCP sitemap/history, browser/UI behavior, and resource review before testing. Update it continuously; no conversion script is used.
+> LLM-maintained working document. Build this from the human-readable engagement files, the OMP-reported MCP connections and capabilities, the current target surface, Burp MCP sitemap/history, Firefox MCP/browser behavior, and resource review before testing. Update it continuously; no conversion script is used.
 
 ## Target, tooling, and roles
 
 - Primary URL: `EDIT_ME`
 - Additional in-scope hosts/paths: `None`
 - Exclusions: `None`
-- Burp MCP endpoint: `http://127.0.0.1:9876`
-- Browser fallback notes: `Use Burp MCP by default; use the browser only when needed`
+- OMP harness and MCP mediation: `Required; OMP provides and mediates Burp MCP and Firefox MCP`
+- MCP startup check: `EDIT_ME`
+- Burp MCP capabilities exposed by OMP: `EDIT_ME`
+- Firefox MCP capabilities exposed by OMP: `EDIT_ME`
 - Role order and credential references: see `engagement/Roles-and-Credentials.md`
-- Tooling decision: Burp MCP is primary; record the reason and attempted MCP coverage whenever direct browser use is needed.
+- Tooling decision: Burp MCP via OMP is primary for request-based testing; Firefox MCP via OMP is the browser path. Record any unavailable capability, attempted MCP coverage, and reason for another interface.
 
 ## Engagement interpretation
 

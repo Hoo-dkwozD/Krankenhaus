@@ -6,18 +6,19 @@ Use this as a practical coverage gate. It is intentionally short on configuratio
 
 - [ ] Read `engagement/Engagement-Info.md`, `engagement/Roles-and-Credentials.md`, `engagement/Task-Info.md`, and any supplied notes.
 - [ ] Confirm the target URL, credential references, supplied roles, optional exclusions, and optional cleanup notes.
-- [ ] Confirm the Burp MCP endpoint; default: `http://127.0.0.1:9876`.
+- [ ] Instruct OMP to check and report Burp MCP and Firefox MCP connections and exposed capabilities before target traffic; record the result in `plans/Operational-State.md`.
 - [ ] Read `resource-bank/README.md`, `resource-bank/Resource-Locator.md`, and the applicable family resources.
 - [ ] Resolve enabled online references and record the relevant sections, versions/dates, techniques, limitations, and applicability in `plans/Resource-Review.md`.
 - [ ] Build or refresh `plans/Operational-State.md`, `plans/Finding-Plan.md`, `plans/Endpoint-Inventory.md`, and `plans/Input-Point-Inventory.md` before testing.
 
 ## Reconnaissance and application mapping
 
-- [ ] Use Burp MCP as the primary interface for the complete sitemap, proxy history, request capture, replay, mutation, and evidence.
-- [ ] Review public resources, redirects, certificates, headers, robots, manifests, service workers, build metadata, JavaScript, route data, API strings, WebSockets, and integrations through Burp MCP where available.
+- [ ] Use Burp MCP through OMP as the primary interface for the complete sitemap, proxy history, request capture, replay, mutation, and evidence.
+- [ ] Use Firefox MCP through OMP for rendered UI, browser-state, visual, and interaction-specific behavior.
+- [ ] Review public resources, redirects, certificates, headers, robots, manifests, service workers, build metadata, JavaScript, route data, API strings, WebSockets, and integrations through the OMP-exposed MCP tools.
 - [ ] Record every UI route, direct route, API-only route, feature-gated route, legacy route, discovered method, WebSocket surface, upload, import, export, scheduled job, and third-party boundary.
-- [ ] Map each visible UI workflow to its underlying API or WebSocket requests through Burp MCP.
-- [ ] Replay UI-backed operations programmatically through Burp MCP and compare authorization, validation, fields, responses, errors, state changes, and side effects. Use the direct browser only for a recorded MCP/tooling, rendering, browser-state, visual, or interaction-specific gap.
+- [ ] Replay UI-backed operations programmatically through Burp MCP via OMP and compare authorization, validation, fields, responses, errors, state changes, and side effects. Use a browser path outside the OMP-provided Firefox MCP only for a recorded MCP/tooling, rendering, browser-state, visual, or interaction-specific gap.
+- [ ] Map each visible UI workflow to its underlying API or WebSocket requests through OMP-exposed Burp MCP and Firefox MCP.
 - [ ] Treat meaningful UI/API behavioral differences as candidate weaknesses and test their security or business impact.
 - [ ] Record every supplied role in the order defined by the engagement, without assuming fixed role names.
 
@@ -57,7 +58,7 @@ Use this as a practical coverage gate. It is intentionally short on configuratio
 
 ## Completion and evidence
 
-- [ ] Record every candidate and confirmed instance with role, endpoint, method, input, UI/API path, timestamp, and Burp evidence.
+- [ ] Record every candidate and confirmed instance with role, endpoint, method, input, UI/API path, timestamp, and OMP-mediated Burp evidence.
 - [ ] Include control behavior, candidate behavior, impact, replay/control result, cleanup or residual state, and retest criteria.
 - [ ] Keep credentials, tokens, unnecessary PII, raw sensitive exports, and Burp projects outside tracked files.
 - [ ] Record all blockers and untested boundaries explicitly.

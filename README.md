@@ -11,6 +11,10 @@
 
 Reusable workspace for extensive authorized web-application security assessments.
 
+## Runtime requirement
+
+Krankenhaus is always used with a GPT LLM running inside the OMP harness. OMP is mandatory: it provides and mediates the MCP connections, including Burp MCP and Firefox MCP. Project startup MUST begin by instructing OMP to check the required MCP connections and report their exposed capabilities.
+
 ## Design goals
 
 - Keep human input small: target URL, credential references, roles, and optional notes.
@@ -54,24 +58,22 @@ docs/                        Optional showcase documentation
 
 3. Fill only the small human-readable input set:
 
-   - `engagement/Engagement-Info.md` — primary URL, Burp MCP endpoint, and optional notes.
+   - `engagement/Engagement-Info.md` — primary URL, OMP-mediated MCP startup notes, and optional scope/cleanup notes.
    - `engagement/Roles-and-Credentials.md` — supplied roles and secret references.
    - Optional endpoint or input starting notes.
    - `catalogue/Finding-Catalogue.md` — reusable objectives and additions.
 
 4. Before testing, the LLM reads every applicable engagement file, the finding catalogue, the resource-bank overview and locator, and the relevant local or online resources. It retrieves enabled online references, extracts the current relevant techniques and defensive expectations, and records the review in `plans/Resource-Review.md`.
 
-5. The LLM creates or updates `plans/Operational-State.md`, `plans/Finding-Plan.md`, `plans/Endpoint-Inventory.md`, `plans/Input-Point-Inventory.md`, and `plans/Protected-Operations.md` from the current target, configured Burp MCP sitemap/history, UI behavior, roles, technologies, and resource review.
+5. The LLM creates or updates `plans/Operational-State.md`, `plans/Finding-Plan.md`, `plans/Endpoint-Inventory.md`, `plans/Input-Point-Inventory.md`, and `plans/Protected-Operations.md` from the current target, OMP-reported MCP capabilities and sitemap/history, UI behavior, roles, technologies, and resource review.
 
-6. Burp MCP is the primary testing interface for traffic, reconnaissance, sitemap/history review, request replay and mutation, API/WebSocket testing, comparison, and evidence. Direct browser use is only a fallback for behavior Burp MCP cannot expose or exercise; the reason and attempted MCP coverage must be recorded.
+6. OMP mediates the MCP connections. At project start, the LLM instructs OMP to check and report the Burp MCP and Firefox MCP connections and their available capabilities before target traffic. Burp MCP through OMP is the primary interface for traffic, reconnaissance, sitemap/history review, request replay and mutation, API/WebSocket testing, comparison, and evidence. Firefox MCP through OMP is the browser interface for rendering-, browser-state-, visual-, and interaction-specific behavior. Record any MCP gap before using another interface.
 
 7. The LLM reconciles every UI workflow with its API or WebSocket behavior, maps every input and protocol surface, and builds the complete finding plan. It then tests all applicable findings, all mapped inputs, all supplied roles, and all distinct valid instances. It does not stop after the first finding.
-
 8. Keep the working plans current throughout testing. The plans are not generated artifacts and no conversion command is required.
 
-
 ## Testing principles
-- Use the configured Burp MCP connection for testing by default; use the direct browser only for a recorded MCP/tooling, rendering, browser-state, visual, or interaction-specific gap.
+- Use the MCP tools exposed by OMP: Burp MCP through OMP for request-based testing and Firefox MCP through OMP for browser behavior. Do not configure or open a parallel direct MCP connection when OMP already provides the connection.
 
 - Use the role order supplied for the engagement; do not assume Super Admin, Admin, Supervisor, Agent, tenants, or any other fixed model.
 - Treat meaningful UI/API differences in authorization, validation, data, state changes, errors, and side effects as candidate weaknesses requiring confirmation.

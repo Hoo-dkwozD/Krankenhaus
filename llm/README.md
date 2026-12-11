@@ -21,6 +21,10 @@ Dynamic objective discovery remains open-ended. Before testing, the LLM reads th
 - `llm/engagement/LLM-Source-of-Truth.md`
 - `llm/playbooks/` reviewed playbooks and integrations
 
+## OMP harness and MCP mediation
+
+Krankenhaus always runs with a GPT LLM inside the mandatory OMP harness. OMP owns MCP connection setup and mediation. At campaign start, instruct OMP to check and report the required MCP connections and their exposed capabilities; for web-target workflows, check Firefox MCP and Burp MCP. Use only the MCP tools exposed by OMP, do not open parallel direct MCP connections, and record unavailable capabilities or blockers. The target adapter remains engagement-specific and must not assume MCP transport unless the adapter defines it.
+
 ## Operating model
 
 1. Read the human-readable context and policy sources.

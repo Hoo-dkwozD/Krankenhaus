@@ -1,6 +1,6 @@
 # Working Plans
 
-The LLM maintains these working documents directly from the human-readable engagement inputs, the current target surface, Burp MCP sitemap/history, browser/UI behavior, the finding catalogue, and the reviewed resource bank.
+The LLM maintains these working documents directly from the human-readable engagement inputs, the current target surface, OMP-reported MCP connections and capabilities, Burp MCP sitemap/history, Firefox MCP/browser behavior, the finding catalogue, and the reviewed resource bank.
 
 - `Operational-State.md` — current target, roles, sitemap, technologies, workflows, and UI/API comparisons.
 - `Finding-Plan.md` — complete surface-driven objectives and coverage status.
